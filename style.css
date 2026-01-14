@@ -1,0 +1,418 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+    background: white;
+    color: black;
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .intro {
+    text-align: center;
+    max-width: 600px;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0 20px;
+    padding: 0;
+  }
+  
+  .egg-container {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .egg {
+    width: 100px;
+    height: 130px;
+    background: white;
+    border: 3px solid black;
+    border-radius: 50% 50% 45% 45%;
+    transform-origin: 50% 90%;
+    position: relative;
+  }
+  
+  .egg.animate {
+    will-change: transform;
+    animation: bounce 900ms infinite ease-in-out;
+  }
+
+  .egg.animate .hat {
+    animation: hat-wiggle 1.2s infinite ease-in-out;
+  }
+
+  .egg.animate .hat .steam {
+    opacity: 1;
+    animation: steam-rise 2s infinite ease-out;
+  }
+
+  .egg.cracked .hat .steam {
+    opacity: 0;
+    animation: none;
+  }
+
+  .egg.animate .arm-left {
+    animation: arm-wave-left 1.2s infinite ease-in-out;
+  }
+
+  .egg.animate .arm-right {
+    animation: arm-wave-right 1.2s infinite ease-in-out;
+  }
+
+  .egg.cracked {
+    animation: crack 0.5s ease-out forwards;
+  }
+
+  .egg.cracked .arm-left {
+    animation: arm-celebrate-left 0.6s ease-out forwards;
+  }
+
+  .egg.cracked .arm-right {
+    animation: arm-celebrate-right 0.6s ease-out forwards;
+  }
+
+  .egg.cracked::before,
+  .egg.cracked::after {
+    content: '';
+    position: absolute;
+    background: black;
+  }
+
+  .egg.cracked::before {
+    top: 30%;
+    left: 20%;
+    width: 2px;
+    height: 25px;
+    transform: rotate(25deg);
+    opacity: 0;
+    animation: crack-line-1 0.5s ease-out 0.2s forwards;
+  }
+
+  .egg.cracked::after {
+    top: 35%;
+    right: 25%;
+    width: 2px;
+    height: 20px;
+    transform: rotate(-15deg);
+    opacity: 0;
+    animation: crack-line-2 0.5s ease-out 0.3s forwards;
+  }
+
+  /* Hat - Classic Top Hat Structure */
+  .hat {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    transform-origin: center bottom;
+    z-index: 10;
+  }
+
+  /* Hat Crown - Black cylindrical body */
+  .hat-crown {
+    position: relative;
+    width: 55px;
+    height: 40px;
+    background: black;
+    border: 3px solid black;
+    border-radius: 2px 2px 0 0;
+    margin: 0 auto;
+  }
+
+  /* Hat Band - Blue decorative band */
+  .hat-band {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 6px;
+    background: #4A90E2;
+    border: 2px solid black;
+    border-radius: 2px;
+  }
+
+  /* Hat Brim - Wide flat brim */
+  .hat-brim {
+    width: 70px;
+    height: 8px;
+    background: black;
+    border: 3px solid black;
+    border-radius: 50%;
+    margin: -2px auto 0;
+  }
+
+  /* Eyes - Large rounded friendly eyes */
+  .eye {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 3px solid black;
+    border-radius: 50%;
+    top: 38%;
+  }
+
+  .eye-left {
+    left: 28%;
+  }
+
+  .eye-right {
+    right: 28%;
+  }
+
+  .eye::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background: black;
+    border-radius: 50%;
+  }
+
+  /* Smile - Small curved friendly smile */
+  .smile {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 12px;
+    border: 2px solid black;
+    border-top: none;
+    border-radius: 0 0 24px 24px;
+  }
+
+  /* Arms */
+  .arm {
+    position: absolute;
+    width: 3px;
+    height: 35px;
+    background: black;
+    top: 45%;
+    transform-origin: top center;
+  }
+
+  .arm-left {
+    left: -8px;
+    transform: rotate(-20deg);
+  }
+
+  .arm-right {
+    right: -8px;
+    transform: rotate(20deg);
+  }
+
+  /* Shorts */
+  .shorts {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 25px;
+    background: #FFD966;
+    border: 3px solid black;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+  }
+
+  .shorts::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 25px;
+    background: black;
+  }
+
+  .shorts::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86px;
+    height: 6px;
+    background: #4A90E2;
+    border: 3px solid black;
+    border-radius: 3px;
+  }
+  
+  @keyframes bounce {
+    0% { transform: translateY(0) rotate(-2deg); }
+    25% { transform: translateY(-3px) rotate(0deg); }
+    50% { transform: translateY(0) rotate(2deg); }
+    75% { transform: translateY(-2px) rotate(0deg); }
+    100% { transform: translateY(0) rotate(-2deg); }
+  }
+
+  @keyframes hat-wiggle {
+    0% { transform: translateX(-50%) rotate(-3deg); }
+    50% { transform: translateX(-50%) rotate(3deg); }
+    100% { transform: translateX(-50%) rotate(-3deg); }
+  }
+
+  @keyframes arm-wave-left {
+    0% { transform: rotate(-20deg); }
+    50% { transform: rotate(-35deg); }
+    100% { transform: rotate(-20deg); }
+  }
+
+  @keyframes arm-wave-right {
+    0% { transform: rotate(20deg); }
+    50% { transform: rotate(35deg); }
+    100% { transform: rotate(20deg); }
+  }
+
+  @keyframes arm-celebrate-left {
+    0% { transform: rotate(-20deg); }
+    100% { transform: rotate(-60deg); }
+  }
+
+  @keyframes arm-celebrate-right {
+    0% { transform: rotate(20deg); }
+    100% { transform: rotate(60deg); }
+  }
+
+  @keyframes crack {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes crack-line-1 {
+    0% { opacity: 0; height: 0; }
+    100% { opacity: 1; height: 25px; }
+  }
+
+  @keyframes crack-line-2 {
+    0% { opacity: 0; height: 0; }
+    100% { opacity: 1; height: 20px; }
+  }
+
+  /* Steam - Rises from inside the hat crown */
+  .hat-crown {
+    overflow: visible;
+  }
+
+  .steam {
+    position: absolute;
+    width: 6px;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    top: -2px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .steam-1 {
+    left: 35%;
+    animation-delay: 0s;
+  }
+
+  .steam-2 {
+    left: 50%;
+    animation-delay: 0.4s;
+  }
+
+  .steam-3 {
+    left: 65%;
+    animation-delay: 0.8s;
+  }
+
+  @keyframes steam-rise {
+    0% {
+      transform: translateY(0) scale(0.7);
+      opacity: 0.7;
+    }
+    50% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(-50px) scale(1.3);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .egg.animate {
+      animation: none;
+    }
+    .egg.animate .hat {
+      animation: none;
+    }
+    .egg.animate .arm-left,
+    .egg.animate .arm-right {
+      animation: none;
+    }
+    .egg.animate .hat .steam {
+      animation: none;
+      opacity: 0;
+    }
+    .egg.cracked .hat .steam {
+      animation: none;
+      opacity: 0;
+    }
+    .egg.cracked {
+      animation: none;
+    }
+    .egg.cracked .arm-left,
+    .egg.cracked .arm-right {
+      animation: none;
+    }
+  }
+  
+  .buttons button,
+  #stopReset {
+    background: white;
+    border: 2px solid black;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+  
+  .buttons button:hover,
+  #stopReset:hover {
+    background: #f2f2f2;
+  }
+  
+  .timer {
+    font-size: 32px;
+  }
+
+  @media (max-width: 600px) {
+    .timer {
+      font-size: 40px;
+    }
+  
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  
+    .buttons button {
+      width: 200px;
+    }
+  }
+  
+  

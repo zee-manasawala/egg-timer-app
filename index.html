@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mr. Humpty Dumpty Knows You Can Boil An Egg</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Mr. Humpty Dumpty Knows You Can Boil An Egg</h1>
+
+    <p class="intro">
+      Meet Mr. Humpty Dumpty.<br>
+      He's here to cheer you on while you finally boil an egg to perfection.<br>
+      Just drop your eggs into boiling water, pick your style, and relax — no more panic-Googling, no more 'Mum, how long is too long?' texts.<br>
+      This time, you've got it. Mr. Humpty Dumpty believes in you.
+    </p>
+
+    <div class="egg-container">
+      <div id="egg" class="egg">
+        <div class="hat">
+          <div class="hat-crown">
+            <div class="hat-band"></div>
+          </div>
+          <div class="hat-brim"></div>
+          <div class="steam steam-1"></div>
+          <div class="steam steam-2"></div>
+          <div class="steam steam-3"></div>
+        </div>
+        <div class="eye eye-left"></div>
+        <div class="eye eye-right"></div>
+        <div class="smile"></div>
+        <div class="arm arm-left"></div>
+        <div class="arm arm-right"></div>
+        <div class="shorts"></div>
+      </div>
+    </div>
+
+    <div class="timer" id="timer">00:00</div>
+
+    <div class="buttons">
+      <button data-time="300">Soft Boiled</button>
+      <button data-time="420">Medium Boiled</button>
+      <button data-time="600">Hard Boiled</button>
+    </div>
+
+    <p id="status"></p>
+
+    <button id="stopReset" hidden>Stop / Reset</button>
+  </main>
+
+  <audio id="ding" src="assets/bell.mp3"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
