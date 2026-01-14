@@ -380,6 +380,10 @@ body {
     .egg.cracked .arm-right {
       animation: none;
     }
+    .egg.cracked {
+      transform: rotate(20deg); /* example crack effect */
+      /* or use a background image for cracked egg */
+    }
   }
   
   .buttons button,

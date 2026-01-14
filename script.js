@@ -13,12 +13,42 @@ function stopAndReset() {
     clearInterval(interval);
     interval = null;
   }
-  remainingTime = 0;
-  timerDisplay.textContent = "00:00";
-  status.textContent = "";
-  egg.classList.remove("animate", "cracked");
-  stopResetBtn.hidden = true;
-  buttons.forEach(btn => btn.disabled = false);
+// Play Humpty Dumpty cheers
+const cheers = document.getElementById("cheers-sound");
+cheers.play();
+
+// Update UI
+status.textContent = "🎉 Humpty Dumpty cheers for you! Your egg is perfect! 🥚";
+
+// Trigger egg animations
+egg.classList.add("animate", "cracked", "show-crack"); // add new class for crack
+
+// Update buttons
+stopResetBtn.hidden = false;
+buttons.forEach(btn => btn.disabled = true);
+}
+
+function stopAndReset() {
+if (interval !== null) {
+  clearInterval(interval);
+  interval = null;
+}
+
+// Stop cheers sound
+const cheers = document.getElementById("ding");
+cheers.pause();
+cheers.currentTime = 0;
+
+// Reset UI
+remainingTime = 0;
+timerDisplay.textContent = "00:00";
+status.textContent = "";
+
+// Reset egg classes
+egg.classList.remove("animate", "cracked", "show-crack");
+
+stopResetBtn.hidden = true;
+buttons.forEach(btn => btn.disabled = false);
 }
 
 function startTimer(seconds) {
