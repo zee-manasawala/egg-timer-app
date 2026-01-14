@@ -59,8 +59,18 @@ function startTimer(seconds) {
   egg.classList.remove("cracked");
   egg.classList.add("animate");
   stopResetBtn.hidden = false;
-
-  buttons.forEach(btn => btn.disabled = true);
+  
+// Unlock audio on first interaction
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      cheers.play().then(() => {
+        cheers.pause(); // immediately pause, just unlocking audio
+        cheers.currentTime = 0;
+      }).catch(err => {
+        console.log("Audio unlock blocked:", err);
+      });
+    });
+  });
 
   interval = setInterval(() => {
     remainingTime--;
